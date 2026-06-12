@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber Studio — سایت آماده رزرو آنلاین آرایشگاه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { 'vazir': ['Vazirmatn', 'sans-serif'] },
+      colors: {
+        ink:   '#161513',
+        brass: '#c69249',
+        smoke: '#f4f0ea',
+        pine:  '#154038',
+        clay:  '#9e5541',
+        deep:  '#1a1816',
+        'brass-light': '#d4a85a',
+        'brass-dark':  '#a87a38',
+        'smoke-dark':  '#e8e2d8',
+      }
+    }
+  }
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: #f4f0ea;
+    color: #161513;
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #161513; }
+  ::-webkit-scrollbar-thumb { background: #c69249; border-radius: 3px; }
+
+  /* ─── Nav ─── */
+  .nav-blur {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(22,21,19,0.85);
+    border-bottom: 1px solid rgba(198,146,73,0.2);
+  }
+
+  /* ─── Hero ─── */
+  .hero-section {
+    background: #161513;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(198,146,73,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(198,146,73,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    position: absolute; inset: 0;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 80vw;
+    max-width: 900px;
+    max-height: 900px;
+    background: radial-gradient(circle, rgba(198,146,73,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ─── Badge ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(198,146,73,0.12);
+    border: 1px solid rgba(198,146,73,0.3);
+    border-radius: 100px;
+    font-size: 13px;
+    color: #c69249;
+    font-weight: 500;
+  }
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #c69249;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* ─── Hero Text ─── */
+  .hero-title {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #f4f0ea;
+  }
+  .hero-title .accent { color: #c69249; }
+
+  /* ─── Phone Mockup ─── */
+  .phone-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    animation: phone-float 4s ease-in-out infinite;
+  }
+  @keyframes phone-float {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-18px) rotate(-3deg); }
+  }
+  .phone-frame {
+    width: 240px;
+    height: 490px;
+    background: #0d0c0b;
+    border-radius: 36px;
+    border: 2px solid rgba(198,146,73,0.4);
+    box-shadow:
+      0 0 0 1px rgba(198,146,73,0.15),
+      0 40px 80px rgba(0,0,0,0.7),
+      0 20px 40px rgba(198,146,73,0.1),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
+    position: relative;
+  }
+  .phone-notch {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 70px; height: 22px;
+    background: #0d0c0b;
+    border-radius: 0 0 14px 14px;
+    z-index: 10;
+    border: 1.5px solid rgba(198,146,73,0.2);
+    border-top: none;
+  }
+  .phone-screen {
+    width: 100%; height: 100%;
+    background: #f4f0ea;
+    padding: 40px 12px 12px;
+    overflow: hidden;
+  }
+
+  /* Wizard inside phone */
+  .p-header {
+    background: #161513;
+    margin: -40px -12px 10px;
+    padding: 14px 14px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .p-logo { color: #c69249; font-weight: 900; font-size: 11px; letter-spacing: -0.3px; white-space: nowrap; }
+  .p-steps { display: flex; gap: 4px; margin: 0 0 10px; }
+  .p-step {
+    flex: 1; height: 4px; border-radius: 2px; background: #e8e2d8;
+  }
+  .p-step.active { background: #c69249; }
+  .p-step.done { background: #154038; }
+  .p-label { font-size: 10px; color: #9a8e82; margin-bottom: 8px; font-weight: 500; }
+  .p-field {
+    background: white;
+    border: 1px solid #e2dbd0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: #161513;
+  }
+  .p-field-label { font-size: 9px; color: #9a8e82; margin-bottom: 2px; }
+  .p-field-val { font-size: 11px; font-weight: 600; }
+  .p-dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0; }
+  .p-date {
+    background: white; border: 1px solid #e2dbd0;
+    border-radius: 8px; padding: 5px 3px; text-align: center;
+    font-size: 9px;
+  }
+  .p-date.sel { background: #161513; color: #c69249; border-color: #c69249; }
+  .p-date .pday { font-weight: 700; font-size: 11px; display: block; }
+  .p-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 8px 0; }
+  .p-slot {
+    background: white; border: 1px solid #e2dbd0;
+    border-radius: 6px; padding: 5px; text-align: center;
+    font-size: 10px; font-weight: 600;
+  }
+  .p-slot.taken { background: #f8f3ee; color: #c4bdb3; border-color: #e8e2d8; }
+  .p-slot.sel { background: #c69249; color: white; border-color: #c69249; }
+  .p-card {
+    background: linear-gradient(135deg, #161513 0%, #2a2420 100%);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 8px 0;
+    color: white;
+    border: 1px solid rgba(198,146,73,0.3);
+  }
+  .p-card-num { font-size: 10px; letter-spacing: 2px; margin: 4px 0; font-weight: 600; color: #c69249; }
+  .p-card-holder { font-size: 9px; color: #9a8e82; }
+  .p-btn {
+    background: #c69249; color: white;
+    border-radius: 8px; padding: 8px; text-align: center;
+    font-size: 11px; font-weight: 700; margin-top: 6px;
+  }
+
+  /* ─── Stats ─── */
+  .stat-card {
+    background: rgba(198,146,73,0.08);
+    border: 1px solid rgba(198,146,73,0.2);
+    border-radius: 16px;
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  /* ─── Features Section ─── */
+  .features-section { background: #161513; }
+  .feat-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .feat-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(198,146,73,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .feat-card:hover { border-color: rgba(198,146,73,0.3); transform: translateY(-3px); }
+  .feat-card:hover::before { opacity: 1; }
+  .feat-icon {
+    width: 48px; height: 48px;
+    background: rgba(198,146,73,0.12);
+    border: 1px solid rgba(198,146,73,0.25);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  /* ─── How it works ─── */
+  .how-section { background: #f4f0ea; }
+  .step-line {
+    position: absolute;
+    top: 32px;
+    right: calc(50% + 32px);
+    left: 0;
+    height: 2px;
+    background: linear-gradient(to left, #c69249, transparent);
+  }
+
+  /* ─── Screenshots ─── */
+  .screens-section { background: #161513; }
+  .screen-card {
+    flex-shrink: 0;
+    direction: rtl;
+    width: 280px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(198,146,73,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .screen-preview {
+    width: 100%; height: 180px;
+    background: #f4f0ea;
+    padding: 16px;
+    position: relative;
+  }
+
+  /* ─── Pricing ─── */
+  .pricing-section { background: #f4f0ea; }
+  .price-card {
+    background: white;
+    border: 2px solid #e8e2d8;
+    border-radius: 24px;
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  .price-card.featured {
+    background: #161513;
+    border-color: #c69249;
+    box-shadow: 0 0 0 4px rgba(198,146,73,0.1), 0 20px 50px rgba(0,0,0,0.25);
+    transform: scale(1.03);
+  }
+  .price-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+  .price-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: #c69249;
+    color: white;
+    padding: 4px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .price-amount {
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .price-period { font-size: 14px; font-weight: 400; opacity: 0.6; }
+  .price-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+  .price-check { color: #154038; font-size: 16px; flex-shrink: 0; }
+  .price-check.featured { color: #c69249; }
+
+  /* ─── CTA Strip ─── */
+  .cta-section {
+    background: linear-gradient(135deg, #c69249 0%, #a87a38 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(0,0,0,0.1) 0%, transparent 50%);
+  }
+
+  /* ─── FAQ ─── */
+  .faq-section { background: #161513; }
+  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .faq-q {
+    width: 100%; text-align: right;
+    padding: 20px 0;
+    background: none; border: none;
+    color: #f4f0ea;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    direction: rtl;
+  }
+  .faq-q:hover { color: #c69249; }
+  .faq-icon { font-size: 20px; flex-shrink: 0; transition: transform 0.3s; color: #c69249; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: rgba(244,240,234,0.65);
+    font-size: 15px;
+    line-height: 1.8;
+    padding: 0;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+  /* ─── Footer ─── */
+  .footer-section { background: #0d0c0b; border-top: 1px solid rgba(198,146,73,0.15); }
+
+  /* ─── Buttons ─── */
+  .btn-primary {
+    background: #c69249;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    font-family: 'Vazirmatn', sans-serif;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: #d4a85a; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(198,146,73,0.4); }
+  .btn-outline {
+    background: transparent;
+    color: #f4f0ea;
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1.5px solid rgba(244,240,234,0.25);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    font-family: 'Vazirmatn', sans-serif;
+    text-decoration: none;
+  }
+  .btn-outline:hover { border-color: #c69249; color: #c69249; }
+
+  /* ─── Section labels ─── */
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #c69249;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ─── Divider ─── */
+  .brass-rule { height: 1px; background: linear-gradient(to left, transparent, #c69249, transparent); opacity: 0.3; }
+
+  /* ─── Animations ─── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-delay-1 { transition-delay: 0.1s; }
+  .fade-up-delay-2 { transition-delay: 0.2s; }
+  .fade-up-delay-3 { transition-delay: 0.3s; }
+  .fade-up-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── Infinite marquee (seamless loop) ─── */
+  .marquee-wrap {
+    overflow: hidden;
+    direction: ltr;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+    will-change: transform;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-group {
+    display: flex;
+    gap: 32px;
+    flex-shrink: 0;
+    padding-inline: 16px;
+  }
+  .screen-track {
+    animation-duration: 40s;
+  }
+  @keyframes marquee-scroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 600;
+    color: rgba(198,146,73,0.5);
+    white-space: nowrap;
+    padding: 10px 20px;
+    border: 1px solid rgba(198,146,73,0.12);
+    border-radius: 100px;
+    flex-shrink: 0;
+    direction: rtl;
+  }
+
+  /* ─── Telegram notification preview ─── */
+  .tg-bubble {
+    background: #17212b;
+    border-radius: 12px 12px 12px 4px;
+    padding: 14px 16px;
+    max-width: 280px;
+    font-size: 12px;
+    color: #e0e0e0;
+    line-height: 1.7;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .tg-bubble .tg-header {
+    color: #c69249;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .tg-btns { display: flex; gap: 6px; margin-top: 10px; }
+  .tg-btn-approve {
+    flex: 1; background: #154038; color: white;
+    border-radius: 6px; padding: 6px; text-align: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .tg-btn-reject {
+    flex: 1; background: rgba(158,85,65,0.3); color: #e09080;
+    border-radius: 6px; padding: 6px; text-align: center;
+    font-size: 11px; font-weight: 700;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .phone-frame { width: 200px; height: 410px; }
+    .hero-title { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     NAV
+═══════════════════════════════════ -->
+<nav class="nav-blur fixed top-0 inset-x-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span style="color:#c69249;font-weight:900;font-size:20px;letter-spacing:-0.5px">Barber Studio</span>
+      <span style="color:rgba(244,240,234,0.4);font-size:13px;font-weight:400;padding-right:8px;border-right:1px solid rgba(255,255,255,0.1)">سایت آماده آرایشگاه</span>
+    </a>
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#features" style="color:rgba(244,240,234,0.65);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.65)'">امکانات</a>
+      <a href="#how" style="color:rgba(244,240,234,0.65);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.65)'">نحوه کار</a>
+      <a href="#pricing" style="color:rgba(244,240,234,0.65);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.65)'">قیمت‌گذاری</a>
+      <a href="#faq" style="color:rgba(244,240,234,0.65);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.65)'">سؤالات</a>
+    </div>
+    <a href="#pricing" class="btn-primary" style="padding:10px 22px;font-size:14px;">
+      خرید اشتراک ✦
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section class="hero-section">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="max-w-6xl mx-auto px-6 pt-28 pb-20 relative z-10">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+
+      <!-- Text side -->
+      <div class="flex-1 text-right">
+        <div class="badge mb-6">
+          <span class="badge-dot"></span>
+          Barber Studio — سایت آماده آرایشگاه
+        </div>
+
+        <h1 class="hero-title mb-6">
+          رزرو آنلاین آرایشگاه<br>
+          با <span class="accent">سایت آماده</span><br>
+          برای آرایشگاه شما
+        </h1>
+
+        <p style="color:rgba(244,240,234,0.6);font-size:17px;line-height:1.9;max-width:480px;margin-bottom:32px">
+          Barber Studio یک سایت آماده با ویزارد رزرو ۳ مرحله‌ای، تقویم شمسی، پرداخت کارت‌به‌کارت، پیامک خودکار و مدیریت کامل از تلگرام است.
+          نصب و راه‌اندازی توسط تیم ما — فقط برای بازار ایران.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mb-10">
+          <a href="#pricing" class="btn-primary">
+            دریافت اشتراک
+            <span>←</span>
+          </a>
+          <a href="#features" class="btn-outline">
+            مشاهده امکانات
+          </a>
+        </div>
+
+        <!-- Mini stats -->
+        <div class="flex flex-wrap gap-4">
+          <div class="stat-card">
+            <div style="font-size:24px;font-weight:900;color:#c69249">۳</div>
+            <div style="font-size:12px;color:rgba(244,240,234,0.55);margin-top:2px">مرحله رزرو</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size:24px;font-weight:900;color:#c69249">۲</div>
+            <div style="font-size:12px;color:rgba(244,240,234,0.55);margin-top:2px">پنل مدیریت</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size:24px;font-weight:900;color:#c69249">۱۰۰٪</div>
+            <div style="font-size:12px;color:rgba(244,240,234,0.55);margin-top:2px">موبایل‌فرندلی</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size:24px;font-weight:900;color:#c69249">RTL</div>
+            <div style="font-size:12px;color:rgba(244,240,234,0.55);margin-top:2px">راست‌به‌چپ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone Mockup -->
+      <div class="flex-shrink-0 lg:w-80 flex justify-center">
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen" id="phoneScreen">
+              <!-- Step 1: Info -->
+              <div id="ps1">
+                <div class="p-header">
+                  <span class="p-logo">✦ Barber Studio</span>
+                </div>
+                <div class="p-steps">
+                  <div class="p-step active"></div>
+                  <div class="p-step"></div>
+                  <div class="p-step"></div>
+                </div>
+                <div class="p-label">مرحله ۱ از ۳ — اطلاعات شما</div>
+                <div class="p-field">
+                  <div class="p-field-label">نام و نام خانوادگی</div>
+                  <div class="p-field-val">علی رضایی</div>
+                </div>
+                <div class="p-field">
+                  <div class="p-field-label">شماره موبایل</div>
+                  <div class="p-field-val">۰۹۱۲۱۲۳۴۵۶۷</div>
+                </div>
+                <div class="p-btn">ادامه →</div>
+              </div>
+
+              <!-- Step 2: Date -->
+              <div id="ps2" style="display:none">
+                <div class="p-header">
+                  <span class="p-logo">✦ Barber Studio</span>
+                </div>
+                <div class="p-steps">
+                  <div class="p-step done"></div>
+                  <div class="p-step active"></div>
+                  <div class="p-step"></div>
+                </div>
+                <div class="p-label">مرحله ۲ از ۳ — انتخاب تاریخ</div>
+                <div class="p-dates">
+                  <div class="p-date"><span class="pday">۱۹</span><span style="font-size:9px;color:#9a8e82">شنبه</span></div>
+                  <div class="p-date sel"><span class="pday">۲۰</span><span style="font-size:9px">یکشنبه</span></div>
+                  <div class="p-date"><span class="pday">۲۱</span><span style="font-size:9px;color:#9a8e82">دوشنبه</span></div>
+                  <div class="p-date"><span class="pday">۲۲</span><span style="font-size:9px;color:#9a8e82">سه‌شنبه</span></div>
+                </div>
+                <div style="font-size:9px;color:#9a8e82;margin-bottom:6px">انتخاب تاریخ، خودکار مرحله بعد را باز می‌کند</div>
+              </div>
+
+              <!-- Step 3: Time + Pay -->
+              <div id="ps3" style="display:none">
+                <div class="p-header">
+                  <span class="p-logo">✦ Barber Studio</span>
+                </div>
+                <div class="p-steps">
+                  <div class="p-step done"></div>
+                  <div class="p-step done"></div>
+                  <div class="p-step active"></div>
+                </div>
+                <div class="p-label">مرحله ۳ — ساعت و پرداخت</div>
+                <div class="p-slots">
+                  <div class="p-slot taken">۱۰:۰۰</div>
+                  <div class="p-slot">۱۱:۰۰</div>
+                  <div class="p-slot sel">۱۲:۰۰</div>
+                  <div class="p-slot">۱۳:۰۰</div>
+                  <div class="p-slot taken">۱۴:۰۰</div>
+                  <div class="p-slot">۱۵:۰۰</div>
+                </div>
+                <div class="p-card">
+                  <div style="font-size:9px;color:rgba(255,255,255,0.45);margin-bottom:4px">پیش‌پرداخت — بانک ملت</div>
+                  <div class="p-card-num">6104 •••• •••• 7823</div>
+                  <div class="p-card-holder">Barber Studio</div>
+                </div>
+                <div style="font-size:10px;text-align:center;color:#9a8e82;margin:4px 0">پیش‌پرداخت: ۳۰۰,۰۰۰ تومان</div>
+                <div class="p-btn">ثبت رزرو ✓</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Glow under phone -->
+          <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:120px;height:30px;background:radial-gradient(ellipse,rgba(198,146,73,0.4),transparent);filter:blur(10px)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap py-6 border-t border-b" style="border-color:rgba(198,146,73,0.12)">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <div class="marquee-item">✦ تقویم شمسی</div>
+        <div class="marquee-item">✦ کارت‌به‌کارت بصری</div>
+        <div class="marquee-item">✦ ربات تلگرام</div>
+        <div class="marquee-item">✦ پیامک sms.ir</div>
+        <div class="marquee-item">✦ RTL راست‌به‌چپ</div>
+        <div class="marquee-item">✦ قفل نوبت خودکار</div>
+        <div class="marquee-item">✦ موبایل‌فرندلی</div>
+        <div class="marquee-item">✦ پنل مدیریت سفارشی</div>
+        <div class="marquee-item">✦ نصب توسط تیم ما</div>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <div class="marquee-item">✦ تقویم شمسی</div>
+        <div class="marquee-item">✦ کارت‌به‌کارت بصری</div>
+        <div class="marquee-item">✦ ربات تلگرام</div>
+        <div class="marquee-item">✦ پیامک sms.ir</div>
+        <div class="marquee-item">✦ RTL راست‌به‌چپ</div>
+        <div class="marquee-item">✦ قفل نوبت خودکار</div>
+        <div class="marquee-item">✦ موبایل‌فرندلی</div>
+        <div class="marquee-item">✦ پنل مدیریت سفارشی</div>
+        <div class="marquee-item">✦ نصب توسط تیم ما</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FEATURES
+═══════════════════════════════════ -->
+<section id="features" class="features-section py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <span class="section-eyebrow">امکانات کامل</span>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#f4f0ea;letter-spacing:-0.02em;line-height:1.1;margin-bottom:16px">
+        هر چیزی که یک آرایشگاه<br>
+        <span style="color:#c69249">برای رزرو آنلاین</span> نیاز دارد
+      </h2>
+      <p style="color:rgba(244,240,234,0.5);font-size:16px;max-width:500px;margin:0 auto">
+        از ثبت نوبت تا تایید پرداخت — همه چیز یکجا در سایت آماده، بدون نیاز به نصب ابزار اضافه
+      </p>
+    </div>
+
+    <!-- Big feature 1 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+      <div class="feat-card fade-up" style="padding:36px">
+        <div class="feat-icon">📅</div>
+        <h3 style="font-size:20px;font-weight:800;color:#f4f0ea;margin-bottom:10px">ویزارد ۳ مرحله‌ای</h3>
+        <p style="color:rgba(244,240,234,0.55);font-size:15px;line-height:1.8">
+          جریان رزرو طراحی‌شده برای کمترین اصطکاک: اطلاعات → تاریخ شمسی → ساعت و پرداخت. هر مرحله با اعتبارسنجی زنده و اسکرول خودکار.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span style="background:rgba(198,146,73,0.1);border:1px solid rgba(198,146,73,0.2);color:#c69249;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600">تقویم شمسی</span>
+          <span style="background:rgba(198,146,73,0.1);border:1px solid rgba(198,146,73,0.2);color:#c69249;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600">اعتبارسنجی زنده</span>
+          <span style="background:rgba(198,146,73,0.1);border:1px solid rgba(198,146,73,0.2);color:#c69249;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:600">بدون reload</span>
+        </div>
+      </div>
+
+      <!-- Telegram CRM card -->
+      <div class="feat-card fade-up fade-up-delay-1" style="padding:36px">
+        <div class="feat-icon">🤖</div>
+        <h3 style="font-size:20px;font-weight:800;color:#f4f0ea;margin-bottom:10px">مدیریت از تلگرام</h3>
+        <p style="color:rgba(244,240,234,0.55);font-size:15px;line-height:1.8">
+          یک mini-CRM کامل درون تلگرام: لیست رزروها، جستجو، تایید/لغو، ثبت دستی، گزارش هفتگی و ماهانه — همه از موبایل.
+        </p>
+        <!-- Telegram bubble preview -->
+        <div class="mt-4">
+          <div class="tg-bubble">
+            <div class="tg-header">📋 رزرو جدید #A3K9M2</div>
+            <div style="font-size:11px;opacity:0.7">نام: علی رضایی</div>
+            <div style="font-size:11px;opacity:0.7">تاریخ: ۲۳ خرداد ۱۴۰۵ ساعت ۱۲:۰۰</div>
+            <div style="font-size:11px;opacity:0.7">خدمت: اصلاح سر</div>
+            <div style="font-size:11px;color:#c69249;font-weight:600">پیش‌پرداخت: ۳۰۰,۰۰۰ تومان ✓</div>
+            <div class="tg-btns">
+              <div class="tg-btn-approve">✓ تایید رزرو</div>
+              <div class="tg-btn-reject">✕ لغو رزرو</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid of smaller features -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="feat-card fade-up">
+        <div class="feat-icon">💳</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">کارت بانکی بصری</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">تشخیص خودکار بانک از روی BIN، رنگ گرادیان، لوگو و کپی با یک کلیک</p>
+      </div>
+      <div class="feat-card fade-up fade-up-delay-1">
+        <div class="feat-icon">📱</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">پیامک خودکار</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">ارسال پیامک از طریق sms.ir هنگام ثبت و تایید رزرو با پترن‌های قابل تنظیم</p>
+      </div>
+      <div class="feat-card fade-up fade-up-delay-2">
+        <div class="feat-icon">🚫</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">مسدودسازی هوشمند</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">بستن روز کامل یا بازه ساعتی دلخواه با تقویم شمسی از پنل مدیریت</p>
+      </div>
+      <div class="feat-card fade-up fade-up-delay-3">
+        <div class="feat-icon">🎨</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">برندینگ کامل</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">پالت رنگ، لوگوی بانک و اطلاعات آرایشگاه — همه از پنل مدیریت</p>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="feat-icon">🔒</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">قفل نوبت</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">جلوگیری از تداخل رزرو با قفل خودکار — بدون امکان دو رزرو هم‌زمان</p>
+      </div>
+      <div class="feat-card fade-up fade-up-delay-1">
+        <div class="feat-icon">📊</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">گزارش‌گیری</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">گزارش امروز، فردا، هفتگی و ماهانه با درآمد تخمینی از پنل تلگرام</p>
+      </div>
+      <div class="feat-card fade-up fade-up-delay-2">
+        <div class="feat-icon">🖼️</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">آپلود رسید</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">مشتری رسید انتقال را آپلود می‌کند و در پنل مدیریت ذخیره می‌شود</p>
+      </div>
+      <div class="feat-card fade-up fade-up-delay-3">
+        <div class="feat-icon">⚡</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">AJAX بدون بارگذاری</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">تمام تعاملات بدون reload صفحه — تجربه کاربری نرم و سریع</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════ -->
+<section id="how" class="how-section py-24">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <span class="section-eyebrow" style="color:#154038">نحوه کار</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#161513;letter-spacing:-0.02em;line-height:1.1;margin-bottom:16px">
+        از خرید اشتراک تا اولین رزرو<br>کمتر از ۳۰ دقیقه
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Step 1 -->
+      <div class="text-right fade-up">
+        <div style="width:64px;height:64px;background:#161513;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px">
+          <span style="color:#c69249;font-size:28px;font-weight:900">۱</span>
+        </div>
+        <h3 style="font-size:18px;font-weight:800;color:#161513;margin-bottom:10px">خرید اشتراک</h3>
+        <p style="color:#6b6055;font-size:15px;line-height:1.8">
+          پلن مناسب را انتخاب کنید. تیم ما نصب و راه‌اندازی سایت را برای شما انجام می‌دهد.
+        </p>
+      </div>
+
+      <!-- Arrow -->
+      <div class="hidden md:flex items-center justify-center" style="padding-top:30px">
+        <svg width="80" height="24" viewBox="0 0 80 24" fill="none" style="transform:scaleX(-1)">
+          <path d="M0 12h70M58 2l12 10-12 10" stroke="#c69249" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="text-right fade-up fade-up-delay-1" style="display:contents">
+      </div>
+    </div>
+
+    <!-- Full steps row -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-4">
+      <div class="fade-up" style="background:#161513;border-radius:20px;padding:28px;text-align:right">
+        <div style="font-size:40px;font-weight:900;color:rgba(198,146,73,0.2);line-height:1;margin-bottom:12px">۰۱</div>
+        <div style="font-size:22px;margin-bottom:12px">🗂️</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">خرید اشتراک</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">انتخاب پلن و ثبت سفارش — نصب و راه‌اندازی توسط تیم ما</p>
+      </div>
+      <div class="fade-up fade-up-delay-1" style="background:#161513;border-radius:20px;padding:28px;text-align:right">
+        <div style="font-size:40px;font-weight:900;color:rgba(198,146,73,0.2);line-height:1;margin-bottom:12px">۰۲</div>
+        <div style="font-size:22px;margin-bottom:12px">⚙️</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">تنظیمات</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">شماره کارت، ساعت‌های کاری، رنگ برند و اطلاعات آرایشگاه را وارد کنید</p>
+      </div>
+      <div class="fade-up fade-up-delay-2" style="background:#161513;border-radius:20px;padding:28px;text-align:right">
+        <div style="font-size:40px;font-weight:900;color:rgba(198,146,73,0.2);line-height:1;margin-bottom:12px">۰۳</div>
+        <div style="font-size:22px;margin-bottom:12px">🔗</div>
+        <h3 style="font-size:16px;font-weight:700;color:#f4f0ea;margin-bottom:8px">اشتراک‌گذاری لینک</h3>
+        <p style="color:rgba(244,240,234,0.5);font-size:13px;line-height:1.7">لینک صفحه رزرو را در اینستاگرام یا کانال تلگرام به اشتراک بگذارید</p>
+      </div>
+      <div class="fade-up fade-up-delay-3" style="background:linear-gradient(135deg,#c69249,#a87a38);border-radius:20px;padding:28px;text-align:right">
+        <div style="font-size:40px;font-weight:900;color:rgba(255,255,255,0.2);line-height:1;margin-bottom:12px">۰۴</div>
+        <div style="font-size:22px;margin-bottom:12px">🎉</div>
+        <h3 style="font-size:16px;font-weight:700;color:white;margin-bottom:8px">رزرو دریافت کنید</h3>
+        <p style="color:rgba(255,255,255,0.75);font-size:13px;line-height:1.7">مشتریان رزرو می‌کنند، شما در تلگرام تایید می‌کنید، پیامک ارسال می‌شود</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     SCREENS / ADMIN PREVIEW
+═══════════════════════════════════ -->
+<section class="screens-section py-24 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 mb-12">
+    <div class="text-center fade-up">
+      <span class="section-eyebrow">پیش‌نمایش</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#f4f0ea;letter-spacing:-0.02em;line-height:1.1">
+        پنل مدیریت و فرانت‌اند
+      </h2>
+    </div>
+  </div>
+
+  <!-- Scrolling screens -->
+  <div class="marquee-wrap">
+    <div class="marquee-track screen-track">
+      <div class="marquee-group" style="gap:20px;padding-inline:10px">
+      <!-- Card 1: Bookings list -->
+      <div class="screen-card">
+        <div class="screen-preview" style="background:#161513">
+          <div style="font-size:11px;color:#c69249;font-weight:700;margin-bottom:8px">📋 لیست رزروها</div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="background:rgba(21,64,56,0.3);border:1px solid rgba(21,64,56,0.5);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center">
+              <span style="color:#a0cfb8;font-size:10px;font-weight:600">✓ تایید شده</span>
+              <div style="text-align:right">
+                <div style="color:#f4f0ea;font-size:10px;font-weight:600">علی رضایی</div>
+                <div style="color:rgba(244,240,234,0.4);font-size:9px">۲۳ خرداد — ۱۲:۰۰</div>
+              </div>
+            </div>
+            <div style="background:rgba(198,146,73,0.1);border:1px solid rgba(198,146,73,0.2);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center">
+              <span style="color:#c69249;font-size:10px;font-weight:600">⏳ در انتظار</span>
+              <div style="text-align:right">
+                <div style="color:#f4f0ea;font-size:10px;font-weight:600">محمد احمدی</div>
+                <div style="color:rgba(244,240,234,0.4);font-size:9px">۲۳ خرداد — ۱۵:۰۰</div>
+              </div>
+            </div>
+            <div style="background:rgba(198,146,73,0.1);border:1px solid rgba(198,146,73,0.2);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center">
+              <span style="color:#c69249;font-size:10px;font-weight:600">⏳ در انتظار</span>
+              <div style="text-align:right">
+                <div style="color:#f4f0ea;font-size:10px;font-weight:600">سارا کریمی</div>
+                <div style="color:rgba(244,240,234,0.4);font-size:9px">۲۴ خرداد — ۱۰:۰۰</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font-size:12px;font-weight:700;color:#f4f0ea">پنل مدیریت</div>
+          <div style="font-size:11px;color:rgba(244,240,234,0.4);margin-top:2px">لیست کامل رزروها با تایید/لغو</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Settings -->
+      <div class="screen-card">
+        <div class="screen-preview">
+          <div style="font-size:11px;color:#161513;font-weight:700;margin-bottom:8px">⚙️ تنظیمات سایت</div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="background:white;border:1px solid #e2dbd0;border-radius:6px;padding:7px 10px">
+              <div style="font-size:9px;color:#9a8e82">شماره کارت</div>
+              <div style="font-size:11px;font-weight:700;direction:ltr;text-align:left">6104 3713 xxxx 7823</div>
+            </div>
+            <div style="background:white;border:1px solid #e2dbd0;border-radius:6px;padding:7px 10px">
+              <div style="font-size:9px;color:#9a8e82">رنگ‌بندی سایت</div>
+              <div style="display:flex;gap:4px;margin-top:4px">
+                <div style="width:16px;height:16px;border-radius:4px;background:#161513"></div>
+                <div style="width:16px;height:16px;border-radius:4px;background:#c69249"></div>
+                <div style="width:16px;height:16px;border-radius:4px;background:#f4f0ea;border:1px solid #e2dbd0"></div>
+                <div style="width:16px;height:16px;border-radius:4px;background:#154038"></div>
+              </div>
+            </div>
+            <div style="background:white;border:1px solid #e2dbd0;border-radius:6px;padding:7px 10px">
+              <div style="font-size:9px;color:#9a8e82">ساعت‌های کاری</div>
+              <div style="font-size:10px;font-weight:600;color:#161513">۱۰:۰۰ تا ۲۱:۰۰</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font-size:12px;font-weight:700;color:#f4f0ea">تنظیمات یکپارچه</div>
+          <div style="font-size:11px;color:rgba(244,240,234,0.4);margin-top:2px">همه چیز از یک صفحه</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Blocks -->
+      <div class="screen-card">
+        <div class="screen-preview">
+          <div style="font-size:11px;color:#161513;font-weight:700;margin-bottom:8px">🚫 مسدودسازی</div>
+          <div style="background:white;border:1px solid #e2dbd0;border-radius:8px;overflow:hidden">
+            <div style="background:#161513;padding:6px 10px;display:flex;justify-content:space-between">
+              <span style="color:#c69249;font-size:10px;font-weight:700">خرداد ۱۴۰۵</span>
+              <span style="color:rgba(244,240,234,0.5);font-size:10px">‹ ›</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;padding:6px;background:#f8f3ee">
+              <div style="text-align:center;padding:4px;font-size:9px;font-weight:600;color:#9a8e82">ش</div>
+              <div style="text-align:center;padding:4px;font-size:9px;font-weight:600;color:#9a8e82">ی</div>
+              <div style="text-align:center;padding:4px;font-size:9px;font-weight:600;color:#9a8e82">د</div>
+              <div style="text-align:center;padding:4px;font-size:9px;font-weight:600;color:#9a8e82">س</div>
+              <div style="text-align:center;padding:4px;font-size:9px;font-weight:600;color:#9a8e82">چ</div>
+              <div style="text-align:center;padding:4px;font-size:9px;font-weight:600;color:#9a8e82">پ</div>
+              <div style="text-align:center;padding:4px;font-size:9px;font-weight:600;color:#9a8e82">ج</div>
+              <div style="background:#161513;color:#c69249;text-align:center;padding:4px;font-size:9px;border-radius:4px;font-weight:700">۲۳</div>
+              <div style="background:#f4e8d4;color:#c69249;text-align:center;padding:4px;font-size:9px;border-radius:4px">۲۴</div>
+              <div style="text-align:center;padding:4px;font-size:9px">۲۵</div>
+              <div style="background:#ffe5e0;color:#9e5541;text-align:center;padding:4px;font-size:9px;border-radius:4px;font-weight:700">۲۶</div>
+              <div style="text-align:center;padding:4px;font-size:9px">۲۷</div>
+              <div style="text-align:center;padding:4px;font-size:9px">۲۸</div>
+              <div style="text-align:center;padding:4px;font-size:9px">۲۹</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font-size:12px;font-weight:700;color:#f4f0ea">تقویم مسدودسازی</div>
+          <div style="font-size:11px;color:rgba(244,240,234,0.4);margin-top:2px">بستن روز یا بازه ساعتی</div>
+        </div>
+      </div>
+
+      <!-- Card 4: Booking form step3 -->
+      <div class="screen-card">
+        <div class="screen-preview">
+          <div style="font-size:11px;color:#161513;font-weight:700;margin-bottom:8px">✦ فرم رزرو — مرحله ۳</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px">
+            <div style="background:#e8e2d8;border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#9a8e82">۱۰:۰۰</div>
+            <div style="background:#161513;border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#c69249;font-weight:700">۱۲:۰۰</div>
+            <div style="background:white;border:1px solid #e2dbd0;border-radius:6px;padding:6px;text-align:center;font-size:10px">۱۳:۰۰</div>
+            <div style="background:white;border:1px solid #e2dbd0;border-radius:6px;padding:6px;text-align:center;font-size:10px">۱۵:۰۰</div>
+            <div style="background:white;border:1px solid #e2dbd0;border-radius:6px;padding:6px;text-align:center;font-size:10px">۱۶:۰۰</div>
+            <div style="background:#e8e2d8;border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#9a8e82">۱۸:۰۰</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#161513,#2a2420);border-radius:8px;padding:8px 10px;border:1px solid rgba(198,146,73,0.3)">
+            <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:4px">بانک ملت</div>
+            <div style="font-size:10px;letter-spacing:2px;color:#c69249;font-weight:600;direction:ltr;text-align:left">6104 •••• •••• 7823</div>
+          </div>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font-size:12px;font-weight:700;color:#f4f0ea">انتخاب ساعت + پرداخت</div>
+          <div style="font-size:11px;color:rgba(244,240,234,0.4);margin-top:2px">کارت بانکی بصری با تشخیص BIN</div>
+        </div>
+      </div>
+
+      <!-- Card 5: Monthly report -->
+      <div class="screen-card">
+        <div class="screen-preview" style="background:#161513">
+          <div style="font-size:11px;color:#c69249;font-weight:700;margin-bottom:8px">📊 گزارش ماهانه</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:22px;font-weight:900;color:#f4f0ea">۴۷</span>
+              <span style="font-size:11px;color:rgba(244,240,234,0.5)">رزرو تایید‌شده</span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden">
+              <div style="width:75%;height:100%;background:linear-gradient(to left,#c69249,#a87a38);border-radius:3px"></div>
+            </div>
+            <div style="font-size:11px;color:rgba(244,240,234,0.5)">نرخ اشغال ۷۵٪</div>
+            <div style="background:rgba(21,64,56,0.3);border-radius:8px;padding:8px;text-align:center">
+              <div style="font-size:11px;color:#a0cfb8;font-weight:600">درآمد تخمینی</div>
+              <div style="font-size:18px;font-weight:900;color:#c69249">۸۴,۶۰۰,۰۰۰</div>
+              <div style="font-size:10px;color:rgba(244,240,234,0.4)">تومان</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:12px 16px">
+          <div style="font-size:12px;font-weight:700;color:#f4f0ea">گزارش ماهانه تلگرام</div>
+          <div style="font-size:11px;color:rgba(244,240,234,0.4);margin-top:2px">درآمد، اشغال، آمار وضعیت</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     PRICING
+═══════════════════════════════════ -->
+<section id="pricing" class="pricing-section py-24">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <span class="section-eyebrow" style="color:#154038">قیمت‌گذاری</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#161513;letter-spacing:-0.02em;line-height:1.1;margin-bottom:16px">
+        اشتراک متناسب با نیاز شما
+      </h2>
+      <p style="color:#6b6055;font-size:16px;max-width:560px;margin:0 auto">
+        اشتراک سایت آماده — نصب و راه‌اندازی توسط تیم ما، تا پایان اشتراک از تمام امکانات و آپدیت‌ها بهره‌مند شوید
+      </p>
+      <p style="color:#9e5541;font-size:14px;max-width:560px;margin:12px auto 0;font-weight:600">
+        ⚠️ پس از پایان اشتراک، سایت از دسترس خارج می‌شود
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+      <!-- Monthly -->
+      <div class="price-card fade-up">
+        <div style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:#9a8e82;margin-bottom:8px;letter-spacing:0.05em">ماهانه</div>
+          <div class="price-amount" style="color:#161513">
+            ۱۲۰<span style="font-size:1.4rem">هزار</span>
+          </div>
+          <div class="price-period" style="color:#9a8e82">تومان / ماه</div>
+        </div>
+        <div class="brass-rule" style="margin: 20px 0"></div>
+        <div>
+          <div class="price-feature"><span class="price-check">✓</span>دسترسی کامل به سایت آماده</div>
+          <div class="price-feature"><span class="price-check">✓</span>نصب توسط تیم ما</div>
+          <div class="price-feature"><span class="price-check">✓</span>آپدیت‌های ماهانه</div>
+          <div class="price-feature"><span class="price-check">✓</span>پشتیبانی ایمیل</div>
+          <div class="price-feature" style="opacity:0.4"><span style="color:#9a8e82;font-size:16px;flex-shrink:0">✕</span>پشتیبانی اولویت‌دار</div>
+        </div>
+        <a href="#" class="btn-primary" style="width:100%;justify-content:center;margin-top:24px;background:#161513">
+          شروع با پلن ماهانه
+        </a>
+      </div>
+
+      <!-- 3 Months - Featured -->
+      <div class="price-card featured fade-up fade-up-delay-1">
+        <div class="price-badge">⭐ پرفروش‌ترین</div>
+        <div style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:rgba(198,146,73,0.7);margin-bottom:8px;letter-spacing:0.05em">۳ ماهه</div>
+          <div class="price-amount" style="color:#f4f0ea">
+            ۲۹۰<span style="font-size:1.4rem">هزار</span>
+          </div>
+          <div class="price-period" style="color:rgba(244,240,234,0.5)">تومان / ۳ ماه</div>
+          <div style="display:inline-block;background:rgba(21,64,56,0.4);color:#a0cfb8;padding:3px 10px;border-radius:100px;font-size:12px;font-weight:600;margin-top:8px">
+            ۱۹٪ صرفه‌جویی
+          </div>
+        </div>
+        <div style="height:1px;background:rgba(198,146,73,0.2);margin:20px 0"></div>
+        <div>
+          <div class="price-feature" style="color:#f4f0ea"><span class="price-check featured">✓</span>دسترسی کامل به سایت آماده</div>
+          <div class="price-feature" style="color:#f4f0ea"><span class="price-check featured">✓</span>نصب توسط تیم ما</div>
+          <div class="price-feature" style="color:#f4f0ea"><span class="price-check featured">✓</span>آپدیت‌های ماهانه</div>
+          <div class="price-feature" style="color:#f4f0ea"><span class="price-check featured">✓</span>پشتیبانی ایمیل</div>
+          <div class="price-feature" style="color:#f4f0ea"><span class="price-check featured">✓</span>پشتیبانی اولویت‌دار</div>
+        </div>
+        <a href="#" class="btn-primary" style="width:100%;justify-content:center;margin-top:24px">
+          انتخاب پلن ۳ ماهه ←
+        </a>
+      </div>
+
+      <!-- Annual -->
+      <div class="price-card fade-up fade-up-delay-2">
+        <div style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:#9a8e82;margin-bottom:8px;letter-spacing:0.05em">سالانه</div>
+          <div class="price-amount" style="color:#161513">
+            ۸۹۰<span style="font-size:1.4rem">هزار</span>
+          </div>
+          <div class="price-period" style="color:#9a8e82">تومان / سال</div>
+          <div style="display:inline-block;background:rgba(21,64,56,0.15);color:#154038;padding:3px 10px;border-radius:100px;font-size:12px;font-weight:600;margin-top:8px;border:1px solid rgba(21,64,56,0.3)">
+            ۳۸٪ صرفه‌جویی
+          </div>
+        </div>
+        <div class="brass-rule" style="margin: 20px 0"></div>
+        <div>
+          <div class="price-feature"><span class="price-check">✓</span>دسترسی کامل به سایت آماده</div>
+          <div class="price-feature"><span class="price-check">✓</span>نصب توسط تیم ما</div>
+          <div class="price-feature"><span class="price-check">✓</span>آپدیت‌های ماهانه</div>
+          <div class="price-feature"><span class="price-check">✓</span>پشتیبانی ایمیل</div>
+          <div class="price-feature"><span class="price-check">✓</span>پشتیبانی اولویت‌دار</div>
+        </div>
+        <a href="#" class="btn-primary" style="width:100%;justify-content:center;margin-top:24px;background:#154038">
+          انتخاب پلن سالانه
+        </a>
+      </div>
+    </div>
+
+    <!-- Guarantee -->
+    <div class="text-center mt-12 fade-up">
+      <p style="color:#6b6055;font-size:14px">
+        🔒 پرداخت امن · 🔄 ۷ روز ضمانت بازگشت وجه · 📧 پشتیبانی تیم فنی · ⚠️ پایان اشتراک = غیرفعال شدن سایت
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     CTA STRIP
+═══════════════════════════════════ -->
+<section class="cta-section py-20">
+  <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+    <div class="fade-up">
+      <div style="font-size:48px;margin-bottom:16px">✂️</div>
+      <h2 style="font-size:clamp(2rem,4vw,3.2rem);font-weight:900;color:white;letter-spacing:-0.02em;line-height:1.1;margin-bottom:16px;text-shadow:0 2px 20px rgba(0,0,0,0.2)">
+        رزرو آنلاین آرایشگاهت را<br>امروز راه‌اندازی کن
+      </h2>
+      <p style="color:rgba(255,255,255,0.8);font-size:17px;max-width:480px;margin:0 auto 32px">
+        بدون نیاز به دانش فنی — تیم ما سایت آماده را نصب و راه‌اندازی می‌کند و شما در کمتر از نیم ساعت نوبت دریافت می‌کنید
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a href="#pricing" style="background:white;color:#161513;padding:16px 36px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 30px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          خرید اشتراک
+          <span>←</span>
+        </a>
+        <a href="https://github.com/ARASHFADAEE/barber-moein" target="_blank" style="background:rgba(0,0,0,0.2);color:white;padding:16px 36px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid rgba(255,255,255,0.3);display:inline-flex;align-items:center;gap:8px;transition:all 0.2s" onmouseover="this.style.background='rgba(0,0,0,0.35)'" onmouseout="this.style.background='rgba(0,0,0,0.2)'">
+          مشاهده روی GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FAQ
+═══════════════════════════════════ -->
+<section id="faq" class="faq-section py-24">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-16 fade-up">
+      <span class="section-eyebrow">سؤالات متداول</span>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#f4f0ea;letter-spacing:-0.02em">
+        سؤالی دارید؟
+      </h2>
+    </div>
+
+    <div id="faqList">
+      <div class="faq-item fade-up">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>آیا نیاز به دانش فنی یا برنامه‌نویسی دارم؟</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          خیر. Barber Studio یک سایت آماده است که نیازی به دانش فنی ندارد. پس از خرید اشتراک، تیم ما نصب و راه‌اندازی را انجام می‌دهد. شما فقط اطلاعات پرداخت و تنظیمات آرایشگاه را وارد می‌کنید — بقیه خودکار است.
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>آیا به سرور یا هاستینگ جداگانه نیاز است؟</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          سایت آماده شما روی زیرساخت ما میزبانی می‌شود و نیازی به خرید هاست یا سرور جداگانه ندارید. پیامک از طریق sms.ir و اعلان‌ها از طریق تلگرام کار می‌کنند که هر دو رایگان یا بسیار مقرون‌به‌صرفه هستند.
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>آیا می‌توانم رنگ و طراحی را تغییر دهم؟</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          بله. از پنل مدیریت می‌توانید ۵ رنگ اصلی سایت (پس‌زمینه، متن، دکمه، تایید، لغو) را تغییر دهید. این تغییرات بلافاصله اعمال می‌شوند. لوگو و اطلاعات آرایشگاه هم همه قابل تنظیم است.
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>اشتراک چطور کار می‌کند؟ پس از انقضا چه اتفاقی می‌افتد؟</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          پس از خرید اشتراک، تیم ما سایت را نصب و فعال می‌کند. تا زمانی که اشتراک فعال است، سایت در دسترس است و آپدیت‌ها و پشتیبانی دارید. پس از پایان اشتراک، سایت از دسترس خارج می‌شود و مشتریان دیگر نمی‌توانند رزرو کنند. با تمدید اشتراک، سایت دوباره فعال می‌شود.
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>آیا امکان درگاه پرداخت اینترنتی وجود دارد؟</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          در نسخه فعلی، پرداخت از طریق کارت‌به‌کارت با آپلود رسید است که برای اکثر آرایشگاه‌های ایرانی مناسب‌ترین روش است. پشتیبانی از درگاه‌های اینترنتی ایرانی در نقشه‌راه توسعه قرار دارد.
+        </div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>آیا برای چند شعبه یا چند آرایشگر کار می‌کند؟</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          نسخه فعلی برای یک آرایشگاه با یک خدمت اصلی طراحی شده. برای هر شعبه یا آرایشگر می‌توانید یک نصب جداگانه داشته باشید. پشتیبانی از چند آرایشگر در یک نصب در نسخه‌های آینده برنامه‌ریزی شده.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer class="footer-section py-12">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-right">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="color:#c69249;font-weight:900;font-size:22px;letter-spacing:-0.5px">Barber Studio</span>
+          <span style="color:rgba(244,240,234,0.35);font-size:13px">سایت آماده آرایشگاه</span>
+        </div>
+        <p style="color:rgba(244,240,234,0.4);font-size:13px;line-height:1.7;max-width:300px">
+          سایت آماده رزرو آنلاین آرایشگاه — Barber Studio برای بازار ایران
+        </p>
+      </div>
+
+      <div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center">
+        <a href="#features" style="color:rgba(244,240,234,0.45);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.45)'">امکانات</a>
+        <a href="#pricing" style="color:rgba(244,240,234,0.45);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.45)'">قیمت‌گذاری</a>
+        <a href="#faq" style="color:rgba(244,240,234,0.45);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.45)'">سؤالات</a>
+        <a href="https://github.com/ARASHFADAEE/barber-moein" target="_blank" style="color:rgba(244,240,234,0.45);font-size:14px;text-decoration:none;transition:color 0.2s" onmouseover="this.style.color='#c69249'" onmouseout="this.style.color='rgba(244,240,234,0.45)'">GitHub</a>
+      </div>
+    </div>
+
+    <div style="height:1px;background:rgba(198,146,73,0.1);margin:32px 0"></div>
+
+    <div style="text-align:center;color:rgba(244,240,234,0.25);font-size:13px">
+      © ۱۴۰۵ Barber Studio — ساخته‌شده با ❤️ برای آرایشگاه‌های ایران
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════ -->
+<script>
+// Seamless infinite marquee: clone screen preview group
+document.querySelectorAll('.screen-track').forEach(track => {
+  const group = track.querySelector('.marquee-group');
+  if (group && track.querySelectorAll('.marquee-group').length === 1) {
+    const clone = group.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
+  }
+});
+
+// Phone wizard animation
+let currentPhoneStep = 1;
+const steps = [
+  document.getElementById('ps1'),
+  document.getElementById('ps2'),
+  document.getElementById('ps3'),
+];
+
+function showPhoneStep(n) {
+  steps.forEach((s, i) => {
+    s.style.display = i === n - 1 ? 'block' : 'none';
+  });
+}
+
+setInterval(() => {
+  currentPhoneStep = currentPhoneStep === 3 ? 1 : currentPhoneStep + 1;
+  showPhoneStep(currentPhoneStep);
+}, 2500);
+
+// FAQ Toggle
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Nav background on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  // already has blur, just intensity
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(22,21,19,0.95)';
+  } else {
+    nav.style.background = 'rgba(22,21,19,0.85)';
+  }
+});
+
+// Smooth reveal for sections
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
